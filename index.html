@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>誕生日ラジオ放送</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="noise-bg"></div>
+
+<!-- タップスタート画面 -->
+<div class="tap-start" id="tap-start">
+  <div class="tap-start-inner">
+    <div class="tap-logo">MIDNIGHT FM</div>
+    <div class="tap-title">誕生日ラジオ放送</div>
+    <div class="tap-sub">BIRTHDAY RADIO BROADCAST</div>
+    <button class="tap-btn" id="tap-btn" type="button">
+      ▶　タップして始める
+    </button>
+    <div class="tap-note">音量を上げてください 🔊</div>
+  </div>
+</div>
+
+<main class="app">
+
+  <!-- ①スタンバイ -->
+  <section class="screen active" id="screen-standby">
+    <header class="radio-banner">
+      <div class="station-logo">MIDNIGHT FM</div>
+      <div class="date-info">
+        <div class="date">2026年5月25日 月曜日</div>
+        <div class="time">23:00 JST</div>
+      </div>
+    </header>
+    <div class="standby-content">
+      <div class="logo-wrap">
+        <div class="logo-kicker">SPECIAL BIRTHDAY</div>
+        <h1 class="title-logo">誕生日ラジオ放送</h1>
+        <div class="logo-sub">BIRTHDAY RADIO BROADCAST</div>
+      </div>
+      <div class="radio-countdown">
+        <div class="radio-top">
+          <div class="radio-brand">RADIO</div>
+          <div class="radio-led"></div>
+        </div>
+        <div class="radio-screen">
+          <div class="countdown-label">放送開始まで</div>
+          <div class="countdown" id="countdown">5</div>
+          <div class="countdown-note">しばらくお待ちください</div>
+        </div>
+        <div class="radio-controls">
+          <div class="dial"></div>
+          <div class="speaker-grid">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+          <div class="dial small"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ②自己紹介 -->
+  <section class="screen" id="screen-intro">
+    <div class="topline">
+      <div class="toplabel">ON AIR</div>
+      <div class="topright">MIDNIGHT FM</div>
+    </div>
+    <div class="dj-center">
+      <div class="dj-frame">
+        <div class="dj-header">
+          <span class="pill">MIDNIGHT REI</span>
+          <span class="dj-title">SELF INTRODUCTION</span>
+        </div>
+        <div class="dj-icon">🎙️</div>
+        <div class="dj-text" id="intro-text"></div>
+        <div class="wave-row">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ON AIR オープニング -->
+  <section class="screen" id="screen-onair">
+    <div class="topline">
+      <div class="toplabel">ON AIR</div>
+      <div class="topright">MIDNIGHT FM</div>
+    </div>
+    <div class="dj-center">
+      <div class="dj-frame">
+        <div class="dj-header">
+          <span class="pill">LIVE</span>
+          <span class="dj-title">MIDNIGHT LETTER</span>
+        </div>
+        <div class="dj-icon">📻</div>
+        <div class="dj-text" id="dj-text"></div>
+        <div class="wave-row">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④お便りコーナー -->
+  <section class="screen" id="screen-letter">
+    <div class="topline">
+      <div class="toplabel">REQUEST</div>
+      <div class="topright">SPECIAL CORNER</div>
+    </div>
+    <div class="letter-center">
+      <div class="letter-frame">
+        <div class="letter-page" id="letter-page"></div>
+        <div class="letter-pagination">
+          <span id="page-cur">1</span> / <span id="page-total">6</span>
+        </div>
+      </div>
+    </div>
+    <button class="next-btn" id="letter-btn" type="button">次のページへ</button>
+  </section>
+
+  <!-- ⑤DJ語りかけ -->
+  <section class="screen" id="screen-dj2">
+    <div class="topline">
+      <div class="toplabel">DJ TALK</div>
+      <div class="topright">MIDNIGHT FM</div>
+    </div>
+    <div class="dj-center">
+      <div class="dj-frame">
+        <div class="dj-header">
+          <span class="pill">ON AIR</span>
+          <span class="dj-title">DJ COMMENT</span>
+        </div>
+        <div class="dj-icon">🎙️</div>
+        <div class="dj-text" id="dj2-text"></div>
+        <div class="wave-row">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥5月25日コーナー -->
+  <section class="screen" id="screen-trivia">
+    <div class="topline">
+      <div class="toplabel">TODAY</div>
+      <div class="topright">5月25日</div>
+    </div>
+    <div class="dj-center">
+      <div class="dj-frame">
+        <div class="dj-header">
+          <span class="pill">INFO</span>
+          <span class="dj-title">TODAY'S TRIVIA</span>
+        </div>
+        <div class="dj-icon">📅</div>
+        <div class="dj-text" id="trivia-text"></div>
+        <div class="wave-row">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦エンディング -->
+  <section class="screen" id="screen-ending">
+    <div class="topline">
+      <div class="toplabel">SIGN OFF</div>
+      <div class="topright">MIDNIGHT FM</div>
+    </div>
+    <div class="dj-center">
+      <div class="dj-frame">
+        <div class="dj-header">
+          <span class="pill">ENDING</span>
+          <span class="dj-title">MIDNIGHT FM</span>
+        </div>
+        <div class="dj-icon">🌙</div>
+        <div class="dj-text" id="ending-text"></div>
+        <div class="wave-row">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="hb-card" id="hb-card" style="display:none;">
+        <div class="hb-title">HAPPY BIRTHDAY</div>
+        <div class="hb-name">白木 和代さんへ</div>
+        <div class="hb-sub">2026 . 05 . 25</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧プレゼント画面 -->
+  <section class="screen" id="screen-present">
+    <div class="topline">
+      <div class="toplabel">PRESENT</div>
+      <div class="topright">MIDNIGHT FM</div>
+    </div>
+    <div class="present-center">
+      <div class="present-msg" id="present-msg">タップして開けてね 🎁</div>
+      <div class="model-wrap">
+        <model-viewer
+          id="present-viewer"
+          src="model/present.glb"
+          camera-controls
+          auto-rotate
+          rotation-per-second="25deg"
+          style="width:280px;height:280px;background:transparent;"
+        ></model-viewer>
+        <model-viewer
+          id="cake-viewer"
+          src="model/cake.glb"
+          camera-controls
+          auto-rotate
+          rotation-per-second="20deg"
+          style="width:280px;height:280px;background:transparent;display:none;"
+        ></model-viewer>
+      </div>
+      <div class="present-sub" id="present-sub">プレゼントをタップしてみて</div>
+      <button class="next-btn" id="next-btn-present" style="display:none;" type="button">NEXT</button>
+    </div>
+  </section>
+
+  <!-- ⑨HAPPY BIRTHDAY最終画面 -->
+  <section class="screen" id="screen-final">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="final-center">
+      <div class="final-hb">
+        <div class="final-hb-en">HAPPY BIRTHDAY</div>
+        <div class="final-hb-ja">お誕生日おめでとう</div>
+      </div>
+      <div class="final-name-wrap">
+        <div class="final-name">白木 和代さん</div>
+        <div class="final-date">2026 . 05 . 25</div>
+      </div>
+      <div class="final-msg">
+        今日という日が、<br>
+        あなたにとってやさしく、<br>
+        あたたかい一日でありますように。<br><br>
+        いつもありがとう。
+      </div>
+      <div class="final-from">— SHOTA —</div>
+    </div>
+  </section>
+
+</main>
+<script src="js/script.js"></script>
+</body>
+</html>
